@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DRIP PASTEL — Одяг</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #f0edf8;
+            --surface:  #ffffff;
+            --card-bg:  #faf8ff;
+            --pink:     #f4b8d1;
+            --blue:     #b8d4f4;
+            --mint:     #b8f4e0;
+            --yellow:   #f4f0b8;
+            --purple:   #d4b8f4;
+            --dark:     #1e1a2e;
+            --mid:      #5a5470;
+            --line:     #e2ddf0;
+            --accent:   #c49bf0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .marquee-wrap {
+            background: var(--dark); overflow: hidden;
+            padding: 10px 0; white-space: nowrap;
+        }
+        .marquee-track {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+        .marquee-track span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem; letter-spacing: .18em;
+            color: var(--accent); margin-right: 48px;
+        }
+        .marquee-track span.dot { color: var(--pink); }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        header {
+            background: rgba(240,237,248,.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1.5px solid var(--line);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 52px;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem; letter-spacing: .12em;
+            color: var(--dark); text-decoration: none; line-height: 1;
+        }
+        .logo span { color: var(--accent); }
+        nav { display: flex; gap: 28px; }
+        nav a {
+            font-size: .82rem; font-weight: 500; letter-spacing: .1em;
+            text-transform: uppercase; color: var(--mid);
+            text-decoration: none; transition: color .2s;
+        }
+        nav a:hover { color: var(--dark); }
+        .cart-btn {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--dark); color: var(--bg);
+            border: none; border-radius: 999px;
+            padding: 10px 22px; font-family: 'Space Grotesk', sans-serif;
+            font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+            text-transform: uppercase; cursor: pointer; transition: background .2s;
+        }
+        .cart-btn:hover { background: var(--accent); }
+        .cart-count {
+            background: var(--pink); color: var(--dark);
+            border-radius: 50%; width: 20px; height: 20px;
+            font-size: .7rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: grid; grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+        .hero-left {
+            padding: 80px 52px 60px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: var(--pink); color: var(--dark);
+            font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+            text-transform: uppercase; padding: 6px 14px;
+            border-radius: 999px; margin-bottom: 28px; width: fit-content;
+        }
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 8vw, 7rem);
+            line-height: .95; letter-spacing: .02em; margin-bottom: 28px;
+        }
+        .hl-blue  { color: var(--blue); -webkit-text-stroke: 1px var(--dark); }
+        .hl-pink  { color: var(--pink); }
+        .hl-acc   { color: var(--accent); }
+        .hero-sub {
+            font-size: 1rem; color: var(--mid); line-height: 1.7;
+            max-width: 360px; margin-bottom: 40px; font-weight: 300;
+        }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--dark); color: #fff;
+            border: none; border-radius: 999px;
+            padding: 15px 36px; font-family: 'Space Grotesk', sans-serif;
+            font-size: .85rem; font-weight: 600; letter-spacing: .08em;
+            text-transform: uppercase; cursor: pointer; text-decoration: none;
+            transition: background .2s, transform .15s; display: inline-block;
+        }
+        .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .hero-right {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #e8d8f8 0%, #d8eaf8 50%, #d8f8ee 100%);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero-blob {
+            position: absolute; width: 420px; height: 420px;
+            border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+            background: var(--purple); opacity: .35;
+            animation: blob 8s ease-in-out infinite;
+        }
+        @keyframes blob {
+            0%,100% { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; }
+            50%      { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; }
+        }
+        .hero-figure { position: relative; z-index: 2; width: 70%; max-width: 450px; }
+        .hero-photo {
+            width: 100%; border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(30,26,46,0.2);
+            transform: rotate(-3deg);
+        }
+
+        .chips-row {
+            display: flex; gap: 10px; flex-wrap: wrap;
+            padding: 28px 52px;
+        }
+        .chip {
+            padding: 8px 20px; border-radius: 999px;
+            font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+            text-transform: uppercase; cursor: pointer; border: 2px solid transparent;
+            transition: all .2s;
+        }
+        .chip-pink   { background: var(--pink);   color: var(--dark); }
+        .chip-blue   { background: var(--blue);   color: var(--dark); }
+        .chip-mint   { background: var(--mint);   color: var(--dark); }
+        .chip-yellow { background: var(--yellow); color: var(--dark); }
+        .chip-purple { background: var(--purple); color: var(--dark); }
+        .chip.active, .chip:hover { border-color: var(--dark); transform: translateY(-2px); }
+
+        .section-header {
+            padding: 20px 52px 32px;
+            display: flex; align-items: baseline; gap: 16px;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem; letter-spacing: .04em;
+        }
+        .section-count { font-size: .8rem; color: var(--mid); font-weight: 400; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px; padding: 0 52px 80px;
+        }
+        .card {
+            background: var(--card-bg); border-radius: 20px;
+            border: 1.5px solid var(--line); overflow: hidden;
+            transition: transform .3s ease, box-shadow .3s ease; cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 56px rgba(196,155,240,.2);
+        }
+        .card-img {
+            position: relative; aspect-ratio: 3/4;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .product-photo {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform .6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .card:hover .product-photo { transform: scale(1.1); }
+
+        .card-badge {
+            position: absolute; top: 12px; left: 12px; z-index: 10;
+            border-radius: 999px; font-size: .65rem; font-weight: 700;
+            letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; color: var(--dark);
+        }
+        .card-overlay {
+            position: absolute; inset: 0;
+            background: rgba(30,26,46,0.3);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity .3s;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .overlay-btn {
+            background: #fff; color: var(--dark);
+            border: none; border-radius: 999px;
+            padding: 12px 28px; font-family: 'Space Grotesk', sans-serif;
+            font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+            text-transform: uppercase; cursor: pointer; transition: background .2s;
+        }
+        .overlay-btn:hover { background: var(--accent); color: #fff; }
+
+        .card-body { padding: 16px 18px 20px; }
+        .card-name { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+        .card-cat  { font-size: .72rem; color: var(--mid); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .card-price { font-size: .98rem; font-weight: 700; }
+        .card-price del { font-weight: 400; color: var(--mid); font-size: .82rem; margin-left: 5px; }
+        .add-btn {
+            background: var(--dark); color: #fff; border: none; border-radius: 999px;
+            padding: 8px 18px; font-family: 'Space Grotesk', sans-serif;
+            font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+            text-transform: uppercase; cursor: pointer; transition: background .2s;
+        }
+        .add-btn:hover { background: var(--accent); }
+
+        .banner {
+            margin: 0 52px 80px; border-radius: 24px;
+            background: var(--dark);
+            display: grid; grid-template-columns: 1fr 1fr;
+            overflow: hidden; position: relative;
+        }
+        .banner-text { padding: 56px 52px; display: flex; flex-direction: column; justify-content: center; z-index: 2;}
+        .banner-tag {
+            display: inline-block; background: var(--pink); color: var(--dark);
+            border-radius: 999px; font-size: .7rem; font-weight: 700;
+            letter-spacing: .14em; text-transform: uppercase;
+            padding: 5px 14px; margin-bottom: 20px; width: fit-content;
+        }
+        .banner-title {
+            font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+            letter-spacing: .04em; color: #fff; line-height: 1; margin-bottom: 16px;
+        }
+        .banner-title span { color: var(--pink); }
+        .banner-desc { color: #a09ab8; font-size: .92rem; line-height: 1.7; margin-bottom: 28px; font-weight: 300; }
+        .banner-cta {
+            display: inline-block; background: var(--accent); color: var(--dark);
+            border: none; border-radius: 999px; padding: 14px 32px;
+            font-family: 'Space Grotesk', sans-serif; font-size: .83rem;
+            font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+            cursor: pointer; width: fit-content; transition: opacity .2s;
+        }
+        .banner-cta:hover { opacity: .85; }
+        .banner-visual { display: flex; align-items: center; justify-content: center; padding: 40px; }
+        .banner-chips { display: flex; flex-direction: column; gap: 12px; }
+        .bchip {
+            background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+            border-radius: 14px; padding: 14px 20px; color: #fff; font-size: .85rem; font-weight: 500;
+        }
+        .bchip span { color: var(--accent); font-weight: 700; }
+
+        footer {
+            border-top: 1.5px solid var(--line); padding: 52px 52px 28px;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px;
+        }
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+            letter-spacing: .1em; text-decoration: none; color: var(--dark);
+            display: block; margin-bottom: 12px;
+        }
+        .footer-logo span { color: var(--accent); }
+        .footer-desc { font-size: .85rem; color: var(--mid); line-height: 1.65; max-width: 200px; }
+        .footer-col h4 { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 16px; }
+        .footer-col a { display: block; font-size: .87rem; color: var(--mid); text-decoration: none; margin-bottom: 10px; font-weight: 300; transition: color .2s; }
+        .footer-col a:hover { color: var(--dark); }
+        .footer-bottom { border-top: 1px solid var(--line); padding: 20px 52px; font-size: .77rem; color: var(--mid); text-align: center; }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(30,26,46,.5); z-index: 999;
+            backdrop-filter: blur(4px);
+            align-items: flex-start; justify-content: flex-end;
+        }
+        .modal-overlay.open { display: flex; }
+        .cart-panel {
+            background: var(--bg); width: 400px; height: 100vh;
+            overflow-y: auto; padding: 32px;
+            animation: slideIn .3s ease; border-left: 1.5px solid var(--line);
+        }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+        .cart-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: .06em; }
+        .close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--mid); }
+        .close-btn:hover { color: var(--dark); }
+        .cart-empty { text-align: center; color: var(--mid); padding: 60px 0; font-size: .95rem; }
+        .cart-item {
+            display: grid; grid-template-columns: 70px 1fr auto;
+            gap: 12px; align-items: start;
+            padding: 14px 0; border-bottom: 1.5px solid var(--line);
+        }
+        .cart-item-img { width: 70px; height: 85px; border-radius: 12px; overflow: hidden; }
+        .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-name { font-size: .92rem; font-weight: 600; margin-bottom: 4px; }
+        .cart-item-price { font-size: .82rem; color: var(--mid); }
+        .cart-remove { background: none; border: none; color: var(--mid); cursor: pointer; font-size: 1rem; transition: color .2s; }
+        .cart-remove:hover { color: #e05a7a; }
+        .cart-total { display: flex; justify-content: space-between; padding: 20px 0; font-weight: 700; font-size: 1rem; }
+        .checkout-btn {
+            width: 100%; background: var(--dark); color: #fff;
+            border: none; border-radius: 999px; padding: 16px;
+            font-family: 'Space Grotesk', sans-serif; font-size: .85rem;
+            font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+            cursor: pointer; transition: background .2s;
+        }
+        .checkout-btn:hover { background: var(--accent); color: var(--dark); }
+
+        .toast {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+            background: var(--dark); color: #fff; border-radius: 999px;
+            padding: 12px 28px; font-size: .83rem; font-weight: 500;
+            opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 9999;
+            border: 1.5px solid var(--accent);
+        }
+        .toast.show { opacity: 1; }
+
+        @media (max-width: 860px) {
+            header { padding: 14px 20px; }
+            nav { display: none; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { min-height: 320px; }
+            .hero-left { padding: 44px 20px; }
+            .chips-row { padding: 16px 20px; }
+            .section-header { padding: 16px 20px 24px; }
+            .grid { padding: 0 20px 60px; }
+            .banner { grid-template-columns: 1fr; margin: 0 20px 60px; }
+            .banner-visual { display: none; }
+            footer { grid-template-columns: 1fr 1fr; padding: 36px 20px 20px; }
+            .footer-bottom { padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span>DRIP PASTEL</span><span class="dot">✦</span>
+        <span>НОВА КОЛЕКЦІЯ</span><span class="dot">✦</span>
+        <span>STREETWEAR VIBES</span><span class="dot">✦</span>
+        <span>БЕЗКОШТОВНА ДОСТАВКА ВІД 2000 ₴</span><span class="dot">✦</span>
+        <span>DRIP PASTEL</span><span class="dot">✦</span>
+        <span>НОВА КОЛЕКЦІЯ</span><span class="dot">✦</span>
+        <span>STREETWEAR VIBES</span><span class="dot">✦</span>
+        <span>БЕЗКОШТОВНА ДОСТАВКА ВІД 2000 ₴</span><span class="dot">✦</span>
+    </div>
+</div>
+
+<header>
+    <a class="logo" href="#">DRIP<span>PASTEL</span></a>
+    <nav>
+        <a href="#catalogue">Каталог</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+        🛍 Кошик
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+</header>
+
+<section class="hero">
+    <div class="hero-left">
+        <span class="hero-tag">✦ Весна 2026</span>
+        <h1 class="hero-title">
+            НОСИ<br>
+            <span class="hl-pink">ПАСТЕЛЬ</span><br>
+            <span class="hl-blue">ВУЛИЧНОГО</span><br>
+            <span class="hl-acc">СТИЛЮ</span>
+        </h1>
+        <p class="hero-sub">Streetwear нового покоління — м'які тона, жорсткий стиль. Одяг для тих, хто не боїться виділятися.</p>
+        <div class="hero-actions">
+            <a class="btn-primary" href="#catalogue">Дивитися дроп</a>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="hero-blob"></div>
+        <div class="hero-figure">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=800&auto=format&fit=crop" alt="Hero Outfit" class="hero-photo">
+        </div>
+    </div>
+</section>
+
+<div class="chips-row">
+    <button class="chip chip-purple active" onclick="filterProducts('all', this)">Все</button>
+    <button class="chip chip-pink"   onclick="filterProducts('tops', this)">Верх</button>
+    <button class="chip chip-blue"   onclick="filterProducts('bottoms', this)">Низ</button>
+    <button class="chip chip-mint"   onclick="filterProducts('outerwear', this)">Верхній одяг</button>
+    <button class="chip chip-yellow" onclick="filterProducts('accessories', this)">Аксесуари</button>
+</div>
+
+<section id="catalogue">
+    <div class="section-header">
+        <h2 class="section-title">Каталог</h2>
+        <span class="section-count" id="countLabel">8 товарів</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+</section>
+
+<div class="banner">
+    <div class="banner-text">
+        <span class="banner-tag">🔥 Гаряча пропозиція</span>
+        <h2 class="banner-title">ЗНИЖКА<br><span>−20%</span></h2>
+        <p class="banner-desc">На всю нову колекцію до кінця місяця. Використовуй промокод при оформленні замовлення.</p>
+        <button class="banner-cta" onclick="copyPromoCode('DRIP20')">Копіювати промокод</button>
+    </div>
+    <div class="banner-visual">
+        <div class="banner-chips">
+            <div class="bchip">Безкоштовна доставка <span>від 2000 ₴</span></div>
+            <div class="bchip">Повернення <span>14 днів</span></div>
+            <div class="bchip">Оплата <span>при отриманні</span></div>
+            <div class="bchip">Новий дроп <span>щоп'ятниці</span></div>
+        </div>
+    </div>
+</div>
+
+<footer id="contacts">
+    <div>
+        <a class="footer-logo" href="#">DRIP<span>PASTEL</span></a>
+        <p class="footer-desc">Streetwear у пастельних тонах для тих, хто робить вулицю своїм подіумом.</p>
+    </div>
+    <div class="footer-col">
+        <h4>Навігація</h4>
+        <a href="#">Головна</a>
+        <a href="#catalogue">Каталог</a>
+        <a href="#contacts">Контакти</a>
+    </div>
+    <div class="footer-col">
+        <h4>Допомога</h4>
+        <a href="#">Доставка</a>
+        <a href="#">Повернення</a>
+        <a href="#">Розміри</a>
+        <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+        <h4>Контакти</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Telegram</a>
+        <a href="#">info@drippastel.com</a>
+    </div>
+</footer>
+<div class="footer-bottom">© 2026 DRIPPASTEL. Всі права захищені.</div>
+
+<div class="modal-overlay" id="cartModal" onclick="closeCartOutside(event)">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2 class="cart-title">Кошик</h2>
+            <button class="close-btn" onclick="closeCart()">✕</button>
+        </div>
+        <div id="cartContent"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const products = [
+        { id:1, name:"Худі Lavender",   cat:"tops",        price:1890, oldPrice:2490, badge:"Хіт 🔥",  image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop", bg:"#ede0ff" },
+        { id:2, name:"Оверсайз тішка", cat:"tops",        price:890,  oldPrice:null, badge:"Новинка", image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=600&auto=format&fit=crop", bg:"#ffe0ee" },
+        { id:3, name:"Широкі карго",  cat:"bottoms",     price:2090, oldPrice:2590, badge:"−19%",    image: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa/global/633033/01/mod01/fnd/UKR/w/1000/h/1000/fmt/png", bg:"#e0ecff" },
+        { id:4, name:"Джогери Sky",   cat:"bottoms",     price:1490, oldPrice:null, badge:null,      image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=600&auto=format&fit=crop", bg:"#d8f0ff" },
+        { id:5, name:"Бомбер Mint",    cat:"outerwear",   price:3490, oldPrice:4500, badge:"−22%",    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", bg:"#dcffe8" },
+        { id:6, name:"Вітровка Sorbet",cat:"outerwear",   price:2890, oldPrice:null, badge:"Новинка", image: "https://images.unsplash.com/photo-1617114919297-3c8ddb01f599?q=80&w=600&auto=format&fit=crop", bg:"#fff0dc" },
+        { id:7, name:"Тоут Lemon Drop",cat:"accessories", price:1190, oldPrice:null, badge:null,      image: "https://linefriendssquare.us/cdn/shop/files/ATEEZ_LemonDrop-Tote_1_9055ecf5-51f4-46ee-9e8f-cc484d347e50.png?v=1753078920&width=800", bg:"#fffde0" },
+        { id:8, name:"Кепка Lilac",    cat:"accessories", price:790,  oldPrice:990,  badge:"−20%",    image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=600&auto=format&fit=crop", bg:"#f0e8ff" },
+    ];
+
+    let cart = [];
+
+    const catNames = { tops:'Верх', bottoms:'Низ', outerwear:'Верхній одяг', accessories:'Аксесуари' };
+
+    function renderProducts(filter) {
+        const grid = document.getElementById('productGrid');
+        const label = document.getElementById('countLabel');
+        const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+        label.textContent = list.length + ' товарів';
+        grid.innerHTML = list.map(p => `
+      <div class="card">
+        <div class="card-img" style="background:${p.bg}">
+          ${p.badge ? `<span class="card-badge" style="background:${p.bg}">${p.badge}</span>` : ''}
+          <img src="${p.image}" alt="${p.name}" class="product-photo" loading="lazy">
+          <div class="card-overlay">
+            <button class="overlay-btn" onclick="addToCart(${p.id})">У кошик</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-cat">${catNames[p.cat]}</div>
+          <div class="card-footer">
+            <div class="card-price">
+              ${p.price.toLocaleString('uk-UA')} ₴
+              ${p.oldPrice ? `<del>${p.oldPrice.toLocaleString('uk-UA')} ₴</del>` : ''}
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Додати</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    }
+
+    function filterProducts(cat, btn) {
+        document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(cat);
+    }
+
+    function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        const ex = cart.find(x => x.id === id);
+        if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+        updateCartCount();
+        showToast(`«${p.name}» у кошику ✦`);
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(x => x.id !== id);
+        updateCartCount(); renderCart();
+    }
+
+    function updateCartCount() {
+        document.getElementById('cartCount').textContent = cart.reduce((s,x) => s + x.qty, 0);
+    }
+
+    function renderCart() {
+        const el = document.getElementById('cartContent');
+        if (!cart.length) { el.innerHTML = `<div class="cart-empty">Кошик порожній</div>`; return; }
+        const total = cart.reduce((s,x) => s + x.price * x.qty, 0);
+        el.innerHTML = cart.map(x => `
+      <div class="cart-item">
+        <div class="cart-item-img" style="background:${x.bg}"><img src="${x.image}" alt="${x.name}"></div>
+        <div>
+          <div class="cart-item-name">${x.name}</div>
+          <div class="cart-item-price">${x.qty} × ${x.price.toLocaleString('uk-UA')} ₴</div>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${x.id})">✕</button>
+      </div>
+    `).join('') + `
+      <div class="cart-total"><span>Разом</span><span>${total.toLocaleString('uk-UA')} ₴</span></div>
+      <button class="checkout-btn" onclick="showToast('Оформлення замовлення — незабаром! 🚀')">Оформити замовлення</button>
+    `;
+    }
+
+    function copyPromoCode(code) {
+        navigator.clipboard.writeText(code).then(() => {
+            showToast(`Промокод ${code} скопійовано! ✦`);
+        }).catch(err => {
+            console.error('Помилка копіювання: ', err);
+        });
+    }
+
+    function openCart()  { renderCart(); document.getElementById('cartModal').classList.add('open'); }
+    function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+    function closeCartOutside(e) { if (e.target === e.currentTarget) closeCart(); }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    renderProducts('all');
+</script>
+</body>
+</html>
